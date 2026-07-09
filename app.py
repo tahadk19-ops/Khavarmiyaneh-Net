@@ -2,7 +2,7 @@
 from flask import Flask, render_template, jsonify
 import requests
 from datetime import datetime
-
+import os
 
 app = Flask(__name__)
 
@@ -90,19 +90,13 @@ def check():
 
     })
 
-
-
-
-
-if __name__=="__main__":
-
-
+if __name__ == "__main__":
     app.run(
-
         host="0.0.0.0",
-
-        port=8080,
-
-        debug=True
-
+        port=int(os.environ.get("PORT", 10000)),
+        debug=False
     )
+
+
+
+
